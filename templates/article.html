@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ article.title[:-5] }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter, Segoe UI, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, .08);
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        hr {
+            margin-bottom: 30px;
+            border: none;
+            height: 1px;
+            background: #ddd;
+        }
+
+        .content {
+            line-height: 1.9;
+            font-size: 18px;
+            color: #444;
+        }
+
+        .content img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .content h2,
+        .content h3 {
+            margin: 25px 0 15px;
+        }
+
+        .content p {
+            margin-bottom: 18px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back">← Back</a>
+        <h1>{{ article.title[:-5] }}</h1>
+        <hr>
+        <div class="content">
+            {{ article.content | safe }}
+        </div>
+    </div>
+</body>
+</html>
