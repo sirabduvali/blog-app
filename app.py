@@ -1,12 +1,11 @@
 import hashlib
-import os
+import os 
 from flask_ckeditor import CKEditor
 from flask import Flask, render_template, request, make_response, session, redirect, url_for
 from articles import Article
-from markdownify import markdownify as md
 
 
-
+ 
 app = Flask("__name__")
 app.config['TEMPLATES_AUTO_RELOAD'] = True
 app.jinja_env.auto_reload = True
@@ -74,6 +73,8 @@ def admin_login():
 @app.route("/blog/<slug>")
 def article(slug: str):
     articles= Article.all()
+    if slug not in articles:
+        return "article not found", 404
     article = articles[slug]
     return render_template("article.html", article=article)
 
@@ -82,9 +83,7 @@ def new_post():
     if request.method == 'POST':
         title = request.form.get("title")
         new_article = request.form.get('ckeditor') 
-        # md_format = md(new_article)
         article_name = f"{title}.html"
-        # article_name = f"{title}.md"
         file_path = os.path.join("articles", article_name)
 
         with open(file_path, "w", encoding="utf-8") as file:

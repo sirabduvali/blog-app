@@ -4,7 +4,7 @@ class Article:
     def __init__(self, title):
         self.title = title
         self.content = ""
-    
+     
     @property
     def slug(self):
         full_title = self.title.removesuffix('.md').removesuffix('.txt').removesuffix('.html')
